@@ -160,9 +160,38 @@ body {
  window.visualViewport?.addEventListener('resize',resize);
 })();
 </script>
+<script>
+(() => {
+ window.__bgTouchCount = 0;
+ window.__bgTouchEpoch = 0;
+ let releaseTimer;
+ const touch = event => {
+   window.__bgTouchCount = event.touches.length;
+   const epoch = ++window.__bgTouchEpoch;
+   clearTimeout(releaseTimer);
+   if (!window.__bgTouchCount) {
+     // Let Godot process the real release first; only recover orphaned state.
+     releaseTimer = setTimeout(() => {
+       if (epoch === window.__bgTouchEpoch && window.__bgTouchCount === 0)
+         window.__bgTouchIdle?.(epoch, event.type === 'touchcancel' ? 'touch_cancel' : 'idle');
+     }, 120);
+   }
+ };
+ for (const name of ['touchstart','touchend','touchcancel'])
+   document.addEventListener(name, touch, {capture:true, passive:true});
+ const loseFocus = () => {
+   clearTimeout(releaseTimer);
+   window.__bgTouchCount = 0;
+   window.__bgTouchIdle?.(++window.__bgTouchEpoch, 'blur');
+ };
+ window.addEventListener('blur', loseFocus);
+ window.addEventListener('pagehide', loseFocus);
+ document.addEventListener('visibilitychange', () => {if(document.hidden)loseFocus()});
+})();
+</script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-mobilepick-18df2de74268.pck":18759060,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-mobilepick-18df2de74268.pck"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index-touchrecover-98177d8bd909.pck":18761044,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-touchrecover-98177d8bd909.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
