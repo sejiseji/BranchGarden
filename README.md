@@ -1,4 +1,4 @@
-# Branch Garden / 枝の庭
+# BranchGarden
 
 [Play / プレイする](https://sejiseji.github.io/BranchGarden/)
 
