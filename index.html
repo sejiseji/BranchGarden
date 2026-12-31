@@ -13,13 +13,21 @@ html, body, #canvas {
 
 body {
 	color: white;
-	background-color: black;
+	background-color: #b5c6b0;
+	min-height: 100vh;
+	display: grid;
+	place-items: center;
 	overflow: hidden;
 	touch-action: none;
 }
 
 #canvas {
-	display: block;
+	display:block;
+	width:min(100vw,150vh);
+	height:min(100vh,66.66667vw);
+	position:absolute;
+	inset:0;
+	margin:auto;
 }
 
 #canvas:focus {
@@ -38,7 +46,8 @@ body {
 }
 
 #status {
-	background-color: #242424;
+	background-color: #b5c6b0;
+	color:#294936;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -93,7 +102,7 @@ body {
 		
 	</head>
 	<body>
-		<canvas id="canvas">
+		<canvas id="canvas" width="1200" height="800">
 			Your browser does not support the canvas tag.
 		</canvas>
 
@@ -109,7 +118,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":3291152,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":15219348,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
